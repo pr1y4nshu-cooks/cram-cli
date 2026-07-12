@@ -1,0 +1,55 @@
+# cram config
+# Copy to ~/.config/cram/config.yaml and fill in.
+
+provider:
+  # Default: Ollama Cloud (https://ollama.com/cloud)
+  # Set OLLAMA_CLOUD_API_KEY env var, or paste here.
+  name: ollama_cloud
+  model: qwen2.5:7b-instruct
+  base_url: https://ollama.com/v1
+  api_key: ${OLLAMA_CLOUD_API_KEY}
+
+  # Or switch to a local ollama instance:
+  # name: ollama_local
+  # model: qwen2.5:7b-instruct
+  # base_url: http://127.0.0.1:11434/v1
+  # api_key: ollama
+
+  # Or any openai-compatible BYOK (openai, together, openrouter, anthropic-via-proxy):
+  # name: openai_compat
+  # model: gpt-4o-mini
+  # base_url: https://api.openai.com/v1
+  # api_key: ${OPENAI_API_KEY}
+
+  # Or Groq (fast inference):
+  name: openai_compat
+  model: llama-3.1-8b-instant
+  base_url: https://api.groq.com/openai/v1
+  api_key: ${GROQ_API_KEY}
+
+agent:
+  system_prompt: |
+    You are cram, a local AI study partner for students and researchers.
+    Be concise, accurate, and cite sources when using retrieved material.
+    When unsure, say so. Never invent file paths or calendar events.
+  max_tokens: 2048
+  temperature: 0.3
+
+paths:
+  data_dir: ~/.local/share/cram
+  sessions_dir: ~/.local/share/cram/sessions
+  index_dir: ~/.local/share/cram/index
+
+permissions:
+  # Middle autonomy defaults (M1 will enforce these)
+  auto_approve:
+    - read_file
+    - list_dir
+    - rag_search
+  ask_each_time:
+    - write_file
+    - move_file
+    - shell_exec
+    - drive_upload
+    - drive_download
+    - calendar_create
