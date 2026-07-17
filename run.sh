@@ -40,4 +40,5 @@ fi
 
 # 4. run
 cd "$TUI"
+export PATH="$BACKEND/.venv/bin:$PATH"
 exec npx tsx src/app.tsx --config "$CONFIG"
